@@ -1,10 +1,10 @@
 from pathlib import Path
 from lib.metadata import rmd
 from lib.ppath import (rtpkgs,getPpath,sansupkg)
-from lib.remote import (gtlatest,createGHsession)
+from lib.remote import createGHsession
 from lib.install import installpkg
 from lib.candidate import selcand
-from lib.gp import (confirmation,buildwall)
+from lib.gp import buildwall
 from lib.models import Package,InstallStatus
 from lib.transaction import deldir
 

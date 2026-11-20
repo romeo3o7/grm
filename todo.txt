@@ -14,8 +14,6 @@ Low Priority {
 Features:
 High Priority {
 	- port router.sh to python
-	- replace boolean outcomes with an explicit result/status model
-	- last modified / etag remote check
 	- verify checksum (GitHub exposes SHA-256 digests)
 	- if no releases or tags are found, offer to clone the repo (could be a python repo)
 	- filetype recognization
@@ -61,6 +59,8 @@ bugs {
 }
 
 Features {
+	- last modified check
+	- replace boolean outcomes with an explicit result/status model; enum
 	- candidate inferer
 	- list: show package name, available version, and status
 	- list

@@ -8,6 +8,7 @@ class Package:
     version     : str = ""
     assetName   : str = ""
     link        : str = ""
+    modified    : str = ""
 
 class InstallStatus(Enum):
     IN   = 0

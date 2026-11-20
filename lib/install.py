@@ -1,23 +1,28 @@
 from pathlib import Path
 from lib.extract import extract
-from lib.remote import gtlatest
 from lib.candidate import selcand
 from lib.gp import confirmation
 from lib.models import (Package,InstallStatus)
-from lib.remote import remfileinstall
+from lib.remote import remfileinstall,getrepo
 from lib.metadata import wmd
 from lib.ppath import (cachepath,sansupkg,malfile)
 from lib.transaction import (deldir,stagenew,stageold,restorepkg)
 
 def installpkg(session, pkg: Package,programsdir, packagedir):
     url = f"https://api.github.com/repos/{pkg.owner}/{pkg.name}/releases/latest"
-    resJson = gtlatest(session, url)
+    status , resJson, modifed = getrepo(session,url,pkg.modified)
+    if status == 1:
+        return InstallStatus.FAIL
+    elif status == 2:
+        return InstallStatus.UTD
+
     if resJson is None:
+        print(f"Response json missing for {url}")
         return InstallStatus.FAIL
 
     remoteVersion = resJson.get("tag_name")
     if not remoteVersion:
-        print("could not get latest version")
+        print(f"Latest Version missing for {url}")
         return InstallStatus.FAIL
     if pkg.version != "" and remoteVersion == pkg.version:
         return InstallStatus.UTD
@@ -27,11 +32,11 @@ def installpkg(session, pkg: Package,programsdir, packagedir):
 
     candidate = selcand(resJson,pkg)
     if candidate is None:
-        print("Couldn't find candidate")
+        print(f"Couldn't find candidate for {url}")
         return InstallStatus.FAIL
     candname = candidate["name"]
     if malfile(candname):
-        print("Bad file name. Rejecting remote installation")
+        print(f"Bad file name: {candname}\nRejecting remote installation for {url}")
         return InstallStatus.FAIL
     candsize = candidate["size"]
     candtype = candidate["content_type"]
@@ -59,6 +64,7 @@ def installpkg(session, pkg: Package,programsdir, packagedir):
 
     pkg.assetName = candname
     pkg.version = remoteVersion
+    pkg.modifed = modifed
 
     oldpkgdir = None
 

@@ -8,6 +8,7 @@ def wmd(fpath,pkg : Package):
         file.write(f"Version:{pkg.version}\n")
         file.write(f"AssetName:{pkg.assetName}\n")
         file.write(f"Link:{pkg.name}\n")
+        file.write(f"Modified:{pkg.modified}\n")
 
 def rmd(fpath, p : Package):
     seen = set()
@@ -65,6 +66,16 @@ def rmd(fpath, p : Package):
                     else:
                         p.link = value
                         seen.add(key)
+
+                case "Modified":
+                    if key in seen:
+                        print("duplicate key")
+                        grmfileErr=True
+                        break
+                    else:
+                        p.modified = value
+                        seen.add(key)
+
                 case _:
                     print("unknow key")
                     grmfileErr = True
