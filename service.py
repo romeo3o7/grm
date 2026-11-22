@@ -37,7 +37,6 @@ def upall():
                 case InstallStatus.SKIP:
                     skip += 1
 
-    print()
     if updated > 0:
         print(f"{updated} Program/s were updated")
     if utd > 0:
@@ -48,6 +47,8 @@ def upall():
         print(f"{failed} Program/s Failed")
         return False
 
+    if updated + utd + skip + failed == 0:
+        print("No Programs Found")
     return True
 
 def upone(owner,pkgname):
@@ -62,21 +63,23 @@ def upone(owner,pkgname):
 
     match status:
         case InstallStatus.IN:
-            print("Program is updated")
+            print("updated")
         case InstallStatus.FAIL:
-            print("Program Failed to update")
+            print("Failed to update")
             return False
         case InstallStatus.UTD:
-            print("Program Up to date")
+            print("Up to date")
         case InstallStatus.SKIP:
-            print("You skipped, why?")
+            print("skipped")
 
     return True
 
 def listpkgs():
     tgPaths , programsdir = rtpkgs()
-    print(f"Packages = {len(tgPaths)}")
-    buildwall(0.10)
+    print(f"Packages -> {len(tgPaths)}")
+    print(f"Home path -> {programsdir}")
+    wallwidth = 0.60
+    buildwall(wallwidth)
     for pkgdir in tgPaths:
         pkg = Package()
         mdfile = pkgdir / "metafile.grm"
@@ -86,15 +89,14 @@ def listpkgs():
                 print("STATUS = BAD")
                 continue
 
-            print(f"Package = {pkg.name}, ", end="")
-            print("STATUS = GOOD, ",end="" )
-            print(f"Version = {pkg.version}, " , end="")
-            print(f"Direcoty = {pkgdir.name}")
+            print(f"Package = {pkg.name}; ", end="")
+            print("STATUS = GOOD; ",end="" )
+            print(f"Version = {pkg.version}")
 
         except Exception as err:
             print(f"wmd: {err}")
 
-        finally: buildwall(0.75)
+        finally: buildwall(wallwidth)
 
 
 def pkgremove(owner,pkgname):
@@ -104,7 +106,7 @@ def pkgremove(owner,pkgname):
         print("Package not found")
         return False
     if deldir(pkgdir):
-        print("Deleted")
+        print(f"Deleted {pkgdir}")
         return True
     return False
 
@@ -126,11 +128,11 @@ def pkgdownload(owner,pkgname):
 
     match status:
         case InstallStatus.IN:
-            print("Program is installed")
+            print(f"{pkg.name} is installed")
         case InstallStatus.FAIL:
-            print("Failed to install")
+            print(f"{pkg.name} Failed to install")
             return False
         case InstallStatus.SKIP:
-            print("You skipped, why?")
+            print("skipped")
 
     return True

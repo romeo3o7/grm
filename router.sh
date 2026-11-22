@@ -42,10 +42,6 @@ case "${1:-}" in
 		fi
 		owner="${2%/*}"
 		pkg="${2#*/}"
-		if ! repoExists "$owner" "$pkg"; then
-			printf "Error while trying to locate the repo\n"
-			exit 1
-		fi
 		exec python3 "$script_dir/controller.py" install "$owner" "$pkg"
 	;;
 	up|update)

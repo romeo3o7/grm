@@ -10,11 +10,11 @@ def selcand(json,pkg):
     for asset in json["assets"]:
         currentAsset = asset["name"].lower()
         if prevcand is not None and currentAsset == prevcand.lower():
-            if confirmation(f"Previous candidate -> {prevcand}\nUse it?", "[y/n]"):
+            if confirmation(f"Previous candidate is a MATCH-> {prevcand}\nUse? or print other candidates", "[y/n]"):
                 return asset
 
         if candguess is not None and currentAsset ==  candguess.lower():
-            if confirmation(f"Guessed candidate -> {candguess}\nUse it?", "[y/n]"):
+            if confirmation(f"Guessed candidate is a MATCH-> {candguess}\nUse? or print other candidates", "[y/n]"):
                 return asset
 
         if currentAsset.endswith(tuple(ext)):

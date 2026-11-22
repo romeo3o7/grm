@@ -16,7 +16,6 @@ def sansupkg(pkg : Package, programsdir, spackagedir):
     if spackagedir is not None:
         if spackagedir == apackagedir:
             return spackagedir
-
     print("metadata information and directory mismatch.\nPossible malformed md file or Directory name was modifed")
     return None
 
@@ -24,6 +23,9 @@ def cachepath(programsdir):
     cachepath = programsdir / ".cache"
     cachepath.mkdir(parents=True,exist_ok=True)
     return cachepath
+
+def extractaleFiles():
+    return (".zip", ".tar", ".tar.gz", ".tgz", ".tar.bz2", ".tbz", ".tbz2", ".tar.xz", ".txz", ".tar.lzma", ".tlz")
 
 def getPpath():
     home = Path.home()

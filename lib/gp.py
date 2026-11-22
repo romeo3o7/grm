@@ -17,5 +17,5 @@ def buildwall(wallwidith):
     width = twindowsize.columns
     wall = width * wallwidith
     for i in range(int(wall)):
-        print("-", end="")
-    print()
+        print("~", end="")
+    print("|")

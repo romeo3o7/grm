@@ -23,7 +23,6 @@ High Priority {
 
 Low Priority {
 	- add tests for metadata parsing, candidate selection, archive extraction, and transaction rollback
-	- drop `requests` for urllib
 	- non-interactive mode
 	- lockfile so two grm runs can't race
 	- pin/hold a package; install a specific version (owner/repo@tag)

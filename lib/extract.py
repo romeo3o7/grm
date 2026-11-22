@@ -2,10 +2,12 @@ from lib.gp import confirmation
 
 # True delete False keep
 def extract(filepath, dst , candtype):
+    print("Attempting file extraction...")
     import tarfile
     import zipfile
     from zipfile import BadZipFile
     if not filepath.is_file():
+        print("Existing, Not a file!")
         return False
     try:
         if tarfile.is_tarfile(filepath):
@@ -17,7 +19,7 @@ def extract(filepath, dst , candtype):
             with zipfile.ZipFile(filepath) as archive:
                 archive.extractall(dst)
             return True
-        return not confirmation(f"Unkown Type: {candtype}\n Keep?", "[y/n]")
+        return not confirmation(f"Unkown Type:{candtype}\n Keep?", "[y/n]")
     except (EOFError, tarfile.TarError, BadZipFile) as err:
         print(f"Extraction failed: {err}")
         raise

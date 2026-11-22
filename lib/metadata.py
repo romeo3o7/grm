@@ -2,6 +2,7 @@ from lib.models import Package
 
 def wmd(fpath,pkg : Package):
     # make sure pkg fields are updated
+    print("writing metafile...")
     with open(fpath,"w",encoding="utf-8") as file:
         file.write(f"Package:{pkg.name}\n")
         file.write(f"Owner:{pkg.owner}\n")

@@ -5,7 +5,7 @@ from lib.gp import confirmation
 from lib.models import (Package,InstallStatus)
 from lib.remote import remfileinstall,getrepo
 from lib.metadata import wmd
-from lib.ppath import (cachepath,sansupkg,malfile)
+from lib.ppath import (cachepath,sansupkg,malfile,extractaleFiles)
 from lib.transaction import (deldir,stagenew,stageold,restorepkg)
 
 def installpkg(session, pkg: Package,programsdir, packagedir):
@@ -27,23 +27,23 @@ def installpkg(session, pkg: Package,programsdir, packagedir):
     if pkg.version != "" and remoteVersion == pkg.version:
         return InstallStatus.UTD
 
-    if not confirmation(f"{pkg.name}: Latest Version Found: {remoteVersion}\nDo You Wish to Procced With The Installation?" , "[y/n]:"):
+    if not confirmation(f"{pkg.name}: Latest version Found: {remoteVersion}\nDo you wish to procced with the installation?" , "[y/n]:"):
         return InstallStatus.SKIP
 
     candidate = selcand(resJson,pkg)
     if candidate is None:
-        print(f"Couldn't find candidate for {url}")
+        print(f"Couldn't find candidates for {url}")
         return InstallStatus.FAIL
     candname = candidate["name"]
     if malfile(candname):
-        print(f"Bad file name: {candname}\nRejecting remote installation for {url}")
+        print(f"Bad file name: {candname}\nRejecting remote installation")
         return InstallStatus.FAIL
     candsize = candidate["size"]
     candtype = candidate["content_type"]
     candurl = candidate["browser_download_url"]
 
     print("Installing... ")
-    print(f"total size = {candsize // 1048576} MB")
+    print(f"size = {candsize // 1048576} MB")
 
     # cache path to install the remote file
     cpath = cachepath(programsdir)
@@ -52,7 +52,7 @@ def installpkg(session, pkg: Package,programsdir, packagedir):
         return InstallStatus.FAIL
     filesize = tfilepath.stat().st_size
     if filesize != candsize:
-        print(f"data lost, size of temp: {filesize}, size of installed file specifed by gh: {candsize}")
+        print(f"data lost. installed file size = {filesize}\nsize specifed by github = {candsize}. rejecting it")
         tfilepath.unlink()
         return InstallStatus.FAIL
 
@@ -70,13 +70,15 @@ def installpkg(session, pkg: Package,programsdir, packagedir):
 
     try:
         stagedfilepath = stagedir / candname
-        if extract(stagedfilepath,stagedir,candtype):
-            stagedfilepath.unlink()
+        if stagedfilepath.name.lower().endswith(extractaleFiles()):
+            if extract(stagedfilepath,stagedir,candtype):
+                stagedfilepath.unlink()
 
         mdpath = stagedir / "metafile.grm"
         wmd(mdpath, pkg)
 
         # if old pkg exist rename it to .bak, insuring packagedir doesn't exist
+        print("Performing transaction...")
         oldpkgdir = stageold(packagedir)
 
         # the big move
@@ -96,5 +98,5 @@ def installpkg(session, pkg: Package,programsdir, packagedir):
     if oldpkgdir is not None:
         deldir(oldpkgdir)
 
-    print(f"DONE, {pkg.name} is Installed")
+    print("DONE")
     return InstallStatus.IN

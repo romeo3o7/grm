@@ -30,6 +30,7 @@ def getrepo(session,url,lastModified):
     }
     try:
         res = session.get(url,headers=headers,timeout=5)
+        # print(res.status_code)
         if res.status_code == 304:
             return 2 , None , None
         res.raise_for_status()
