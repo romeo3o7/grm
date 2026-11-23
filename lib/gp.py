@@ -18,4 +18,4 @@ def buildwall(wallwidith):
     wall = width * wallwidith
     for i in range(int(wall)):
         print("~", end="")
-    print("|")
+    print()

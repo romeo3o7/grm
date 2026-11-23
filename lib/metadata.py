@@ -13,7 +13,6 @@ def wmd(fpath,pkg : Package):
 
 def rmd(fpath, p : Package):
     seen = set()
-    grmfileErr = False
     with open(fpath, "r", encoding="utf-8") as file:
         for line in file:
             line = line.strip()
@@ -25,69 +24,66 @@ def rmd(fpath, p : Package):
             match key:
                 case "Owner":
                     if key in seen:
-                        print("duplicate key")
-                        grmfileErr=True
-                        break
+                        print("Dup key")
+                        print(f"Problematic file {fpath}")
+                        return False
                     else:
                         p.owner = value
                         seen.add(key)
 
                 case "Package":
                     if key in seen:
-                        print("duplicate key")
-                        grmfileErr=True
-                        break
+                        print("Dup key")
+                        print(f"Problematic file {fpath}")
+                        return False
                     else:
                         p.name = value
                         seen.add(key)
 
                 case "Version":
                     if key in seen:
-                        print("duplicate key")
-                        grmfileErr=True
-                        break
+                        print("Dup key")
+                        print(f"Problematic file {fpath}")
+                        return False
                     else:
                         p.version = value
                         seen.add(key)
 
                 case "AssetName":
                     if key in seen:
-                        print("duplicate key")
-                        grmfileErr=True
-                        break
+                        print("Dup key")
+                        print(f"Problematic file {fpath}")
+                        return False
                     else:
                         p.assetName = value
                         seen.add(key)
 
                 case "Link":
                     if key in seen:
-                        print("duplicate key")
-                        grmfileErr=True
-                        break
+                        print("Dup key")
+                        print(f"Problematic file {fpath}")
+                        return False
                     else:
                         p.link = value
                         seen.add(key)
 
                 case "Modified":
                     if key in seen:
-                        print("duplicate key")
-                        grmfileErr=True
-                        break
+                        print("Dup key")
+                        print(f"Problematic file {fpath}")
+                        return False
                     else:
                         p.modified = value
                         seen.add(key)
 
                 case _:
-                    print("unknow key")
-                    grmfileErr = True
-                    break
+                    print("Unknow key")
+                    print(f"Problematic file {fpath}")
+                    return False
 
     if not p.owner or not p.version or not p.name:
         print("Important Fields are Missing")
-        grmfileErr = True
-
-    if grmfileErr == True:
-        print(f"GRM file protocol broken\nProblematic file {fpath}")
+        print(f"Problematic file {fpath}")
         return False
 
     return True

@@ -58,6 +58,7 @@ bugs {
 }
 
 Features {
+	- only call exctraction module if the suffix is .zip or .tar.*
 	- last modified check
 	- replace boolean outcomes with an explicit result/status model; enum
 	- candidate inferer

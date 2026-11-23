@@ -36,7 +36,6 @@ def upall():
                     utd += 1
                 case InstallStatus.SKIP:
                     skip += 1
-
     if updated > 0:
         print(f"{updated} Program/s were updated")
     if utd > 0:
@@ -46,7 +45,6 @@ def upall():
     if failed > 0:
         print(f"{failed} Program/s Failed")
         return False
-
     if updated + utd + skip + failed == 0:
         print("No Programs Found")
     return True
@@ -97,7 +95,6 @@ def listpkgs():
             print(f"wmd: {err}")
 
         finally: buildwall(wallwidth)
-
 
 def pkgremove(owner,pkgname):
     programsdir = getPpath()

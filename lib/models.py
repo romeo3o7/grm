@@ -13,5 +13,5 @@ class Package:
 class InstallStatus(Enum):
     IN   = 0
     FAIL = 1
-    UTD  = 2 
+    UTD  = 2
     SKIP = 3

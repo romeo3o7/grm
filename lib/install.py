@@ -10,7 +10,7 @@ from lib.transaction import (deldir,stagenew,stageold,restorepkg)
 
 def installpkg(session, pkg: Package,programsdir, packagedir):
     url = f"https://api.github.com/repos/{pkg.owner}/{pkg.name}/releases/latest"
-    status , resJson, modifed = getrepo(session,url,pkg.modified)
+    status , resJson, modified = getrepo(session,url,pkg.modified)
     if status == 1:
         return InstallStatus.FAIL
     elif status == 2:
@@ -64,7 +64,7 @@ def installpkg(session, pkg: Package,programsdir, packagedir):
 
     pkg.assetName = candname
     pkg.version = remoteVersion
-    pkg.modifed = modifed
+    pkg.modified = modified
 
     oldpkgdir = None
 
