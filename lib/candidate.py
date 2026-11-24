@@ -10,11 +10,11 @@ def selcand(json,pkg):
     for asset in json["assets"]:
         currentAsset = asset["name"].lower()
         if prevcand is not None and currentAsset == prevcand.lower():
-            if confirmation(f"Previous candidate is a MATCH-> {prevcand}\nUse? or print other candidates", "[y/n]"):
+#            if confirmation(f"Previous candidate is a MATCH-> {prevcand}\nUse? or print other candidates"):
                 return asset
 
         if candguess is not None and currentAsset ==  candguess.lower():
-            if confirmation(f"Guessed candidate is a MATCH-> {candguess}\nUse? or print other candidates", "[y/n]"):
+#            if confirmation(f"Guessed candidate is a MATCH-> {candguess}\nUse? or print other candidates"):
                 return asset
 
         if currentAsset.endswith(tuple(ext)):
@@ -41,7 +41,7 @@ def selcand(json,pkg):
             index = int(reply)
             if 1 <= index <= len(candidates):
                 thechosenone = candidates[index-1]
-                if confirmation(f"you have choosen: {thechosenone['name']}, is that ok?" , "[y/n]:"):
+                if confirmation(f"you have choosen: {thechosenone['name']}, is that ok?"):
                     break
     return thechosenone
 

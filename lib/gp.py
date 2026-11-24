@@ -1,9 +1,9 @@
 import shutil
 from pathlib import Path
 
-def confirmation(msg,prompt):
+def confirmation(msg):
     while True:
-        reply = input(f"{msg} - {prompt} ")
+        reply = input(f"{msg} - [y/n]: ")
         reply = reply.strip().lower()
         if reply == 'y':
             return True

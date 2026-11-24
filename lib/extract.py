@@ -19,7 +19,7 @@ def extract(filepath, dst , candtype):
             with zipfile.ZipFile(filepath) as archive:
                 archive.extractall(dst)
             return True
-        return not confirmation(f"Unkown Type:{candtype}\n Keep?", "[y/n]")
+        return not confirmation(f"Unkown Type:{candtype}\n Keep?")
     except (EOFError, tarfile.TarError, BadZipFile) as err:
         print(f"Extraction failed: {err}")
         raise

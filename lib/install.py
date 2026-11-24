@@ -27,7 +27,7 @@ def installpkg(session, pkg: Package,programsdir, packagedir):
     if pkg.version != "" and remoteVersion == pkg.version:
         return InstallStatus.UTD
 
-    if not confirmation(f"{pkg.name}: Latest version Found: {remoteVersion}\nDo you wish to procced with the installation?" , "[y/n]:"):
+    if not confirmation(f"{pkg.name}: Latest version Found: {remoteVersion}\nDo you wish to procced with the installation?"):
         return InstallStatus.SKIP
 
     candidate = selcand(resJson,pkg)
