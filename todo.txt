@@ -1,8 +1,7 @@
-Bugs:
-High Priority {
-}
+Bugs {
+High Priority:
 
-Low Priority {
+Low Priority:
 	- candidate names accidentally matching package names (retpattern)
 	- session.get hangs on dns lookup ignoring even keyboardIntrrupts (only behind a captive portal);
 	- 403/429 rate limit shows as a generic "request failed"
@@ -11,17 +10,17 @@ Low Priority {
 	- token and Accept header are sent to non-API hosts (the download uses the same session)
 }
 --------------------------------------------------------------------------
-Features:
-High Priority {
+Features {
+High Priority:
 	- port router.sh to python
 	- verify checksum (GitHub exposes SHA-256 digests)
 	- if no releases or tags are found, offer to clone the repo (could be a python repo)
 	- filetype recognization
 	- symlinking
 	- binary lookup
-}
 
-Low Priority {
+Low Priority:
+	- add more malformed file name checks
 	- add tests for metadata parsing, candidate selection, archive extraction, and transaction rollback
 	- non-interactive mode
 	- lockfile so two grm runs can't race
@@ -32,6 +31,7 @@ Low Priority {
 --------------------------------------------------------------------------
 Completed:
 bugs {
+	- 200 utd packages never going 304; write to mdfile the new modifed stamp
 	- programsdir could be none reporting "package already exists" in pkgdownload; guard check
 	- confirmation q on extraction creates a leaf in .stage and no md file; confirm shouldn't exit
 	- candidate name not being validated for path manipulation; malfile

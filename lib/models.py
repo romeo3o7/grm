@@ -7,7 +7,6 @@ class Package:
     owner       : str = ""
     version     : str = ""
     assetName   : str = ""
-    link        : str = ""
     modified    : str = ""
 
 class InstallStatus(Enum):

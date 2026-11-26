@@ -1,14 +1,12 @@
 from lib.models import Package
 from pathlib import Path
-import sys
+# import sys
 
 def malfile(name):
     if not name or name in (".", "..") or len(name.encode("utf-8")) > 255:
         return True
-
     if "/" in name or "\0" in name:
         return True
-
     return False
 
 def sansupkg(pkg : Package, programsdir, spackagedir):
@@ -29,15 +27,16 @@ def extractaleFiles():
 
 def getPpath():
     home = Path.home()
-    match sys.platform:
-        case "linux":
-            return home / ".local"/ "grm"
-        case "win32":
-            return home / "AppData" / "Local" / "grm"
-        case "darwin":
-            return home / "Applications" / "grm"
-        case _:
-            return None
+    return home / ".local"/ "grm"
+ #   match sys.platform:
+ #       case "linux":
+ #           return home / ".local"/ "grm"
+ #       case "win32":
+ #           return home / "AppData" / "Local" / "grm"
+ #       case "darwin":
+ #           return home / "Applications" / "grm"
+ #       case _:
+ #           return None
 
 def rtpkgs():
     programsdir = getPpath()

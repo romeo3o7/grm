@@ -26,7 +26,7 @@ def getrepo(session,url,lastModified):
     headers = {
         "Accept": "application/vnd.github+json",
         **({"Authorization": f"Bearer {ghtoken}"} if ghtoken else {}),
-        **({"If-Modified-Since": lastModified }      if lastModified else {}),
+        **({"If-Modified-Since": lastModified } if lastModified else {}),
     }
     try:
         res = session.get(url,headers=headers,timeout=5)
@@ -34,7 +34,8 @@ def getrepo(session,url,lastModified):
         if res.status_code == 304:
             return 2 , None , None
         res.raise_for_status()
-        return 0, res.json(), res.headers.get("Last-Modified","")
+        remoteModified = res.headers.get("Last-Modified","")
+        return 0, res.json(), remoteModified
     except requests.exceptions.ConnectionError as e:
         print(f"Could not connect to GitHub: {e}")
     except requests.exceptions.Timeout as e:
@@ -45,7 +46,6 @@ def getrepo(session,url,lastModified):
 
 def createGHsession():
     import requests
-
     headers = {
         "User-Agent": "grm/1.0",
     }

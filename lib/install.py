@@ -25,15 +25,23 @@ def installpkg(session, pkg: Package,programsdir, packagedir):
         print(f"Latest Version missing for {url}")
         return InstallStatus.FAIL
     if pkg.version != "" and remoteVersion == pkg.version:
+        if not modified:
+            return InstallStatus.UTD
+        pkg.modified = modified
+        mdpath = packagedir / "metafile.grm"
+        wmd(mdpath,pkg)
         return InstallStatus.UTD
 
-    if not confirmation(f"{pkg.name}: Latest version Found: {remoteVersion}\nDo you wish to procced with the installation?"):
+    print(f"{pkg.name}: Latest version Found: {remoteVersion}")
+
+    if not confirmation("Do you wish to procced with the installation?"):
         return InstallStatus.SKIP
 
     candidate = selcand(resJson,pkg)
     if candidate is None:
         print(f"Couldn't find candidates for {url}")
         return InstallStatus.FAIL
+
     candname = candidate["name"]
     if malfile(candname):
         print(f"Bad file name: {candname}\nRejecting remote installation")
@@ -74,11 +82,11 @@ def installpkg(session, pkg: Package,programsdir, packagedir):
             if extract(stagedfilepath,stagedir,candtype):
                 stagedfilepath.unlink()
 
+        print("Performing transaction & Writing to md file...")
         mdpath = stagedir / "metafile.grm"
         wmd(mdpath, pkg)
 
         # if old pkg exist rename it to .bak, insuring packagedir doesn't exist
-        print("Performing transaction...")
         oldpkgdir = stageold(packagedir)
 
         # the big move

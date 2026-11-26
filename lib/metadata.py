@@ -2,14 +2,19 @@ from lib.models import Package
 
 def wmd(fpath,pkg : Package):
     # make sure pkg fields are updated
-    print("writing metafile...")
-    with open(fpath,"w",encoding="utf-8") as file:
-        file.write(f"Package:{pkg.name}\n")
-        file.write(f"Owner:{pkg.owner}\n")
-        file.write(f"Version:{pkg.version}\n")
-        file.write(f"AssetName:{pkg.assetName}\n")
-        file.write(f"Link:{pkg.name}\n")
-        file.write(f"Modified:{pkg.modified}\n")
+    stagefile = fpath.with_suffix(fpath.suffix + ".stage")
+    try:
+        with open(stagefile,"w",encoding="utf-8") as file:
+            file.write(f"Package:{pkg.name}\n")
+            file.write(f"Owner:{pkg.owner}\n")
+            file.write(f"Version:{pkg.version}\n")
+            file.write(f"AssetName:{pkg.assetName}\n")
+            file.write(f"Modified:{pkg.modified}\n")
+        stagefile.replace(fpath)
+    except OSError as err:
+        print(f"failed to write to {fpath}: {err}")
+        stagefile.remove()
+        raise
 
 def rmd(fpath, p : Package):
     seen = set()
@@ -56,15 +61,6 @@ def rmd(fpath, p : Package):
                         return False
                     else:
                         p.assetName = value
-                        seen.add(key)
-
-                case "Link":
-                    if key in seen:
-                        print("Dup key")
-                        print(f"Problematic file {fpath}")
-                        return False
-                    else:
-                        p.link = value
                         seen.add(key)
 
                 case "Modified":
