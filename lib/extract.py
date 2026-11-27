@@ -2,7 +2,7 @@ from lib.gp import confirmation
 
 # True delete False keep
 def extract(filepath, dst , candtype):
-    print("Attempting file extraction...")
+    print("Extracting repo...")
     import tarfile
     import zipfile
     from zipfile import BadZipFile

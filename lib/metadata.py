@@ -13,7 +13,8 @@ def wmd(fpath,pkg : Package):
         stagefile.replace(fpath)
     except OSError as err:
         print(f"failed to write to {fpath}: {err}")
-        stagefile.remove()
+        if stagefile.is_file():
+            stagefile.remove()
         raise
 
 def rmd(fpath, p : Package):

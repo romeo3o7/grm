@@ -9,8 +9,8 @@ from lib.ppath import (cachepath,sansupkg,malfile,extractaleFiles)
 from lib.transaction import (deldir,stagenew,stageold,restorepkg)
 
 def installpkg(session, pkg: Package,programsdir, packagedir):
-    url = f"https://api.github.com/repos/{pkg.owner}/{pkg.name}/releases/latest"
-    status , resJson, modified = getrepo(session,url,pkg.modified)
+    url = f"https://api.github.com/repos/{pkg.owner}/{pkg.name}"
+    status , resJson , modified = getrepo(session,url,pkg.modified)
     if status == 1:
         return InstallStatus.FAIL
     elif status == 2:
@@ -25,15 +25,13 @@ def installpkg(session, pkg: Package,programsdir, packagedir):
         print(f"Latest Version missing for {url}")
         return InstallStatus.FAIL
     if pkg.version != "" and remoteVersion == pkg.version:
-        if not modified:
-            return InstallStatus.UTD
-        pkg.modified = modified
-        mdpath = packagedir / "metafile.grm"
-        wmd(mdpath,pkg)
+        if modified != "":
+            pkg.modified = modified
+            mdpath = packagedir / "metafile.grm"
+            wmd(mdpath,pkg)
         return InstallStatus.UTD
 
     print(f"{pkg.name}: Latest version Found: {remoteVersion}")
-
     if not confirmation("Do you wish to procced with the installation?"):
         return InstallStatus.SKIP
 
