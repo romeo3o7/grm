@@ -21,8 +21,11 @@ def pkgup(session,programsdir,pkgdir):
         return InstallStatus.FAIL
 
 def upall():
-    print("Updating and loading repositories:")
     tgPaths , programsdir = rtpkgs()
+    if programsdir is None or not tgPaths :
+        print("No Programs Found")
+        return False
+    print("Updating and loading repositories:")
     updated = failed = utd = skip = 0
     with createGHsession() as session:
         for pkgdir in tgPaths:
@@ -45,12 +48,12 @@ def upall():
     if failed > 0:
         print(f"{failed} Program/s Failed")
         return False
-    if updated + utd + skip + failed == 0:
-        print("No Programs Found")
     return True
 
 def upone(owner,pkgname):
     programsdir = getPpath()
+    if programsdir is None:
+        return False
     pkgdir = programsdir / f"{owner}_{pkgname}"
     if not pkgdir.is_dir():
         print("Package Not Found, Use list to see installed Packages")
@@ -75,7 +78,7 @@ def upone(owner,pkgname):
 def listpkgs():
     tgPaths , programsdir = rtpkgs()
     print(f"Packages -> {len(tgPaths)}")
-    print(f"Home path -> {programsdir}")
+    print("Home path ->" , f"{programsdir}" if programsdir else "Not Found")
     wallwidth = 0.60
     buildwall(wallwidth)
     for pkgdir in tgPaths:
@@ -92,12 +95,14 @@ def listpkgs():
             print(f"Version = {pkg.version}")
 
         except Exception as err:
-            print(f"wmd: {err}")
+            print(f"rmd: {err}")
 
         finally: buildwall(wallwidth)
 
 def pkgremove(owner,pkgname):
     programsdir = getPpath()
+    if programsdir is None:
+        return False
     pkgdir = programsdir / f"{owner}_{pkgname}"
     if not pkgdir.is_dir():
         print("Package not found")
@@ -110,8 +115,7 @@ def pkgremove(owner,pkgname):
 
 def pkgdownload(owner,pkgname):
     programsdir = getPpath()
-    if not programsdir.is_dir():
-        print("Failed to locate Programs dir")
+    if programsdir is None:
         return False
     pkgdir = programsdir / f"{owner}_{pkgname}"
     if pkgdir.is_dir():
