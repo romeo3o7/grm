@@ -2,16 +2,19 @@
 usage() {
 	cat <<'EOF'
 usage: grm <command> [args]
-	list                 list installed packages and their versions
-	in|install           install the latest release of <owner>/<repo>
-	up|update            check every package then update interactively
-	                     you could specify a Package to update instead
-	rm <name>            remove a package
+	list                 List maintained packages
 
-environment:
-	GRM_PROGRAMS_DIR     where packages live      (default: ~/Programs)
-	GRM_BIN_DIR          where symlinks are made  (default: ~/bin)
-	GITHUB_TOKEN         optional, lifts the 60 requests/hour API limit
+	in|install           Install the latest release of owner/repo
+
+	up|update            Check for packages latest versions then update interactively
+	                     you could specify one Package to update instead. "up owner/repo"
+
+	rm                   Remove a package. "rm owner/repo"
+
+environment(optional):
+	GRM_PROGRAMS_DIR     where packages live
+	GRM_BIN_DIR          where symlinks are made
+	GITHUB_TOKEN         lifts the 60 requests/hour API limit
 EOF
 }
 formatChecker() {
@@ -20,13 +23,6 @@ formatChecker() {
 		echo "Make Sure it Matche the owner/package_name format!"
 		return 1
 	fi
-}
-repoExists() {
-	status=$(curl -I -s -o /dev/null -w "%{http_code}" "https://github.com/$1/$2" --max-time 3)
-	case $status in
-		200|301) return 0;;
-			*) return 1;;
-	esac
 }
 script_path=$(readlink -f "${BASH_SOURCE[0]}")
 script_dir=$(dirname "$script_path")

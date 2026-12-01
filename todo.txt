@@ -1,13 +1,13 @@
 Bugs {
 High Priority:
+	- system spends %95.3 of time, waiting for network io, avg 4s, (and 280ms actually doing work)
 
 Low Priority:
 	- candidate names accidentally matching package names (retpattern)
-	- session.get hangs on dns lookup ignoring even keyboardIntrrupts (only behind a captive portal);
+	- session.get hangs on dns lookup ignoring even keyboardIntrrupts (only observed behind a captive portal);
 	- 403/429 rate limit shows as a generic "request failed"
 	- zip extraction drops the executable bit, files land 0644 (verified)
 	- lib module possible name collison
-	- token and Accept header are sent to non-API hosts (the download uses the same session)
 }
 --------------------------------------------------------------------------
 Features {
@@ -31,6 +31,7 @@ Low Priority:
 --------------------------------------------------------------------------
 Completed:
 bugs {
+	- token and Accept header are sent to non-API hosts (the download uses the same session); session when calling remote
 	- 200 utd packages never going 304; write to mdfile the new modifed stamp
 	- programsdir could be none reporting "package already exists" in pkgdownload; guard check
 	- confirmation q on extraction creates a leaf in .stage and no md file; confirm shouldn't exit
