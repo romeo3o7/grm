@@ -56,7 +56,7 @@ def upone(owner,pkgname):
         return False
     pkgdir = programsdir / f"{owner}_{pkgname}"
     if not pkgdir.is_dir():
-        print("Package Not Found, Use list to see installed Packages")
+        print("Package Not Found\nUse list to see installed Packages")
         return False
     print(f"Updating {pkgname}..")
     with createGHsession() as session:
@@ -90,7 +90,7 @@ def listpkgs():
                 print("STATUS = BAD")
                 continue
 
-            print(f"Package = {pkg.name}; ", end="")
+            print(f"Package = {pkg.owner}/{pkg.name}; ", end="")
             print("STATUS = GOOD; ",end="" )
             print(f"Version = {pkg.version}")
 
@@ -105,7 +105,7 @@ def pkgremove(owner,pkgname):
         return False
     pkgdir = programsdir / f"{owner}_{pkgname}"
     if not pkgdir.is_dir():
-        print("Package not found")
+        print("Package Not Found\nUse list to see installed Packages")
         return False
     if deldir(pkgdir):
         print(f"Deleted {pkgdir}")

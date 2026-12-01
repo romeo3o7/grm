@@ -48,12 +48,12 @@ def main():
                 sys.exit()
             sys.exit(1)
 
-        case ""|"help"|"-h"|"--help":
+        case "help"|"-h"|"--help":
             usage()
             sys.exit()
 
         case _:
-            print("unkown flag\ntry grm --help for more information")
+            print("Unkown flag\ntry grm --help for more information")
             sys.exit(1)
 
 if __name__ == "__main__":
